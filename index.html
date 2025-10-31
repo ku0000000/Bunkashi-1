@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本の文化史：飛鳥〜室町 共通テスト対策</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Interフォントを適用 */
+        html { font-family: 'Inter', sans-serif; }
+        /* カスタムスタイル */
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-btn.active {
+            background-color: #2563eb; /* blue-600 */
+            color: white;
+            border-bottom: 2px solid #3b82f6;
+        }
+        /* 回答トグル用 */
+        .answer-content { display: none; }
+        .answer-btn { cursor: pointer; }
+        
+        /* 穴埋め入力欄のスタイル */
+        .quiz-input {
+            display: inline-block;
+            border: none;
+            border-bottom: 2px solid #f87171; /* red-400 (Default) */
+            padding: 2px 4px;
+            margin: 0 4px;
+            width: 150px; /* 入力欄の幅を調整 */
+            background-color: #fef2f2; /* red-50 (Default) */
+            text-align: center;
+            font-weight: bold;
+            color: #b91c1c; /* red-700 */
+            border-radius: 4px 4px 0 0;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+        .quiz-input:focus {
+            outline: none;
+            border-bottom-color: #dc2626; /* red-600 */
+            background-color: #fee2e2; /* red-100 */
+        }
+        .quiz-input::placeholder {
+            color: #fca5a5; /* red-300 */
+            font-weight: normal;
+        }
+        /* 穴埋め問題のテキスト調整 */
+        .quiz-question-text {
+            line-height: 2.5rem; /* 入力欄と高さを合わせる */
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .quiz-label {
+            display: inline-block;
+            font-weight: bold;
+            color: #ef4444; /* red-500 */
+            margin-right: 4px;
+        }
+        /* タブグループの区別 */
+        .tab-group-ancient .tab-btn.active {
+            background-color: #2563eb; 
+        }
+        .tab-group-heian .tab-btn.active {
+            background-color: #16a34a; /* green-600 */
+            border-bottom-color: #22c55e;
+        }
+
+        /* 最重要語句のスタイル */
+        .key-term {
+            font-weight: 800; /* Extra Bold */
+            color: #b91c1c; /* red-700 */
+            background-color: #fef08a; /* yellow-200 */
+            padding: 2px 4px;
+            border-radius: 4px;
+            white-space: nowrap; /* 改行防止 */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- グローバルナビゲーション -->
+    <header class="bg-blue-800 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-tight">日本文化史 共通テスト対策</h1>
+            <nav class="hidden md:block">
+                <a href="#ancient" class="mx-3 hover:text-blue-200 transition duration-150">古代</a>
+                <a href="#heian" class="mx-3 hover:text-blue-200 transition duration-150">平安</a>
+                <a href="#medieval" class="mx-3 hover:text-blue-200 transition duration-150">中世</a>
+                <a href="#butsuzo" class="mx-3 hover:text-blue-200 transition duration-150 font-extrabold text-yellow-300">仏像の知識</a>
+                <a href="#quiz" class="mx-3 hover:text-blue-200 transition duration-150">確認問題</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- 導入セクション -->
+        <section class="mb-12 bg-white p-6 rounded-xl shadow-lg border-l-4 border-blue-500">
+            <h2 class="text-3xl font-extrabold text-blue-700 mb-4">文化史学習のポイント</h2>
+            <p class="text-lg">文化史は、「**時代背景**」「**中心人物**」「**宗教**」「**美術様式**」「**文学**」の5つの要素をセットで覚えるのが鉄則です。特に、**各時代の美術様式の変化**と**仏教宗派の教えの対比**を意識しましょう。</p>
+        </section>
+
+        <!-- 第1部：古代の文化 -->
+        <section id="ancient" class="mb-12">
+            <h2 class="text-4xl font-extrabold text-blue-800 mb-6 border-b-4 border-blue-200 pb-2">Ⅰ. 古代の文化（飛鳥・白鳳・天平）</h2>
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+
+                <!-- タブボタン (古代) -->
+                <div class="flex flex-wrap border-b border-gray-200 mb-4 tab-group-ancient">
+                    <button class="tab-btn p-3 font-semibold text-lg rounded-t-lg transition duration-150 active" onclick="openTab('asuka', this, 'ancient')">飛鳥文化</button>
+                    <button class="tab-btn p-3 font-semibold text-lg rounded-t-lg transition duration-150" onclick="openTab('hakuho', this, 'ancient')">白鳳文化</button>
+                    <button class="tab-btn p-3 font-semibold text-lg rounded-t-lg transition duration-150" onclick="openTab('tenpyo', this, 'ancient')">天平文化</button>
+                </div>
+
+                <!-- 飛鳥文化コンテンツ -->
+                <div id="asuka" class="tab-content active tab-group-content-ancient">
+                    <h3 class="text-2xl font-bold text-gray-700 mb-4 border-b pb-2">飛鳥文化（6世紀末〜7世紀前半）</h3>
+                    <div class="space-y-4">
+                        <p><span class="font-bold text-blue-600">背景：</span> <span class="key-term">仏教公伝</span>（538年）、<span class="key-term">蘇我氏</span>と<span class="key-term">厩戸王（聖徳太子）</span>の政治。</p>
+                        <p><span class="font-bold text-blue-600">特徴：</span> 日本初の仏教文化。氏寺（うじでら）の建立。</p>
+                        <p><span class="font-bold text-blue-600">代表：</span> <span class="key-term">飛鳥寺（法興寺/蘇我馬子）</span>、<span class="key-term">四天王寺</span>（厩戸王）。</p>
+                        <p><span class="font-bold text-blue-600">仏像様式：</span> <span class="key-term">止利様式</span>（北魏様式）<br>（特徴：古様、左右対称の幾何学的な衣文、<span class="font-bold text-red-500">アルカイックスマイル</span>）</p>
+                        <p><span class="font-bold text-blue-600">代表仏像：</span> 飛鳥寺釈迦如来像、<span class="key-term">法隆寺金堂釈迦三尊像</span> </p>
+                        <p><span class="font-bold text-blue-600">文学：</span> 厩戸王の<span class="key-term">『三経義疏』</span>（法華経・維摩経・勝鬘経の注釈書）。</p>
+                    </div>
+                </div>
+
+                <!-- 白鳳文化コンテンツ -->
+                <div id="hakuho" class="tab-content tab-group-content-ancient">
+                    <h3 class="text-2xl font-bold text-gray-700 mb-4 border-b pb-2">白鳳文化（7世紀中葉〜8世紀初頭）</h3>
+                    <div class="space-y-4">
+                        <p><span class="font-bold text-blue-600">背景：</span> 大化の改新、律令国家の形成期。中国の<span class="key-term">初唐文化</span>の影響。</p>
+                        <p><span class="font-bold text-blue-600">特徴：</span> 若々しい、人間的な表現。変化する自然な衣文。</p>
+                        <p><span class="font-bold text-blue-600">代表：</span> 大官大寺、薬師寺（後に平城京へ移築）。</p>
+                        <p><span class="font-bold text-blue-600">代表仏像：</span> 法隆寺百済観音像、<span class="key-term">中宮寺・広隆寺半跏思惟像</span>（瞑想の姿）。</p>
+                        <p><span class="font-bold text-blue-600">絵画：</span> 法隆寺金堂壁画、<span class="key-term">高松塚古墳壁画</span>（高句麗様式に類似）。</p>
+                    </div>
+                </div>
+
+                <!-- 天平文化コンテンツ -->
+                <div id="tenpyo" class="tab-content tab-group-content-ancient">
+                    <h3 class="text-2xl font-bold text-gray-700 mb-4 border-b pb-2">天平文化（8世紀）</h3>
+                    <div class="space-y-4">
+                        <p><span class="font-bold text-blue-600">背景：</span> 奈良時代。<span class="key-term">鎮護国家</span>の思想、仏教による国家安定を目指す。唐の最盛期（盛唐文化）の影響。</p>
+                        <p><span class="font-bold text-blue-600">特徴：</span> <span class="font-bold text-red-500">写実的</span>で豪華絢爛。国際色豊か（シルクロード文化）。</p>
+                        <p><span class="font-bold text-blue-600">代表寺院：</span> <span class="key-term">東大寺</span>（総国分寺）、<span class="key-term">唐招提寺</span>（<span class="key-term">鑑真</span>創建）。</p>
+                        <p><span class="font-bold text-blue-600">仏像技法：</span> <span class="key-term">乾漆像</span>（漆と麻布）、<span class="key-term">塑像</span>（粘土）が主流。</p>
+                        <p><span class="font-bold text-blue-600">代表仏像：</span> 東大寺不空羂索観音像、<span class="key-term">興福寺仏頭</span>（山田寺本尊頭部）。</p>
+                        <p><span class="font-bold text-blue-600">工芸：</span> <span class="key-term">正倉院宝物</span>（校倉造/あぜくらづくり）。 </p>
+
+                        <h4 class="text-xl font-semibold mt-6">重要文学・史書</h4>
+                        <div class="bg-gray-100 p-4 rounded-lg">
+                            <p><span class="font-bold text-indigo-600">『古事記』(712年)：</span> 稗田阿礼が誦習、太安万侶が筆録。<span class="font-bold text-red-500">物語的要素が強い</span>、神話・伝承を含む。</p>
+                            <p><span class="font-bold text-indigo-600">『日本書紀』(720年)：</span> 舎人親王らが編纂。<span class="key-term">漢文編年体</span>。後の<span class="key-term">六国史</span>の最初。</p>
+                            <p><span class="font-bold text-indigo-600">『懐風藻』(751年)：</span> <span class="font-bold text-red-500">最古の勅撰ではない漢詩文集</span>。</p>
+                            <p><span class="font-bold text-indigo-600">『万葉集』：</span> <span class="key-term">最古の和歌集</span>。<span class="font-bold text-red-500">東歌・防人歌</span>など、下級官人・庶民の歌も収録。</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 第2部：平安時代の文化 (タブ化) -->
+        <section id="heian" class="mb-12">
+            <h2 class="text-4xl font-extrabold text-blue-800 mb-6 border-b-4 border-blue-200 pb-2">Ⅱ. 平安時代の文化（弘仁・貞観〜国風）</h2>
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <!-- タブボタン (平安) -->
+                <div class="flex flex-wrap border-b border-gray-200 mb-4 tab-group-heian">
+                    <button class="tab-btn p-3 font-semibold text-lg rounded-t-lg transition duration-150 active" onclick="openTab('konin-jogan', this, 'heian')">弘仁・貞観文化</button>
+                    <button class="tab-btn p-3 font-semibold text-lg rounded-t-lg transition duration-150" onclick="openTab('kofuu', this, 'heian')">国風文化</button>
+                    <button class="tab-btn p-3 font-semibold text-lg rounded-t-lg transition duration-150" onclick="openTab('insei', this, 'heian')">院政期の文化</button>
+                </div>
+
+                <!-- 弘仁・貞観文化コンテンツ -->
+                <div id="konin-jogan" class="tab-content active tab-group-content-heian">
+                    <h3 class="text-2xl font-bold text-indigo-700 mb-4 border-b pb-2">前期：弘仁・貞観文化（9世紀）</h3>
+                    <ul class="list-disc list-inside space-y-3 pl-4 text-gray-700">
+                        <li><span class="font-bold">宗教：</span> <span class="key-term">密教</span>（加持祈禱、山岳修行）が中心。</li>
+                        <li><span class="font-bold">宗派：</span> <span class="key-term">最澄</span>（天台宗/延暦寺）、<span class="key-term">空海</span>（真言宗/金剛峰寺）。</li>
+                        <li><span class="font-bold">建築：</span> 山の地形に応じた<span class="font-bold text-red-500">自由な伽藍配置</span>（室生寺金堂）。</li>
+                        <li><span class="font-bold">仏像様式：</span> <span class="key-term">一木造</span>（一本の木から彫る）が主流。</li>
+                        <li><span class="font-bold">衣文：</span> <span class="key-term">翻波式</span>（大きな波と小さな波が交互）。</li>
+                        <li><span class="font-bold">書道：</span> <span class="key-term">唐様</span>が流行。<span class="font-bold text-red-500">三筆</span>（嵯峨天皇、空海、橘逸勢）。</li>
+                        <li><span class="font-bold">教育：</span> 貴族子弟のための<span class="key-term">大学別曹</span>（勧学院-藤原氏など）が設立。</li>
+                    </ul>
+                </div>
+
+                <!-- 国風文化コンテンツ -->
+                <div id="kofuu" class="tab-content tab-group-content-heian">
+                    <h3 class="text-2xl font-bold text-green-700 mb-4 border-b pb-2">後期：国風文化（10〜11世紀）</h3>
+                    <ul class="list-disc list-inside space-y-3 pl-4 text-gray-700">
+                        <li><span class="font-bold">背景：</span> <span class="key-term">遣唐使廃止</span>（894年）。日本的な文化が発展。藤原氏の摂関政治。</li>
+                        <li><span class="font-bold">文字：</span> <span class="key-term">かな文字</span>（平がな・片かな）の発達。</li>
+                        <li><span class="font-bold">文学：</span> <span class="key-term">女流文学</span>が花開く。<br><span class="key-term">『源氏物語』</span>（紫式部）、<span class="key-term">『枕草子』</span>（清少納言）、<span class="key-term">『土佐日記』</span>（紀貫之）。</li>
+                        <li><span class="font-bold">書道：</span> <span class="key-term">和様</span>（日本風）を確立。<span class="font-bold text-red-500">三蹟</span>（小野道風、藤原佐理、藤原行成）。</li>
+                        <li><span class="font-bold">宗教：</span> <span class="key-term">末法思想</span>（1052年以降）を背景に<span class="key-term">浄土教</span>が普及。<span class="key-term">源信</span>『往生要集』。</li>
+                        <li><span class="font-bold">建築：</span> <span class="key-term">寝殿造</span>（貴族住宅）。阿弥陀堂（<span class="key-term">平等院鳳凰堂</span>）。 </li>
+                        <li><span class="font-bold">仏像技法：</span> <span class="key-term">寄木造</span>（<span class="key-term">定朝</span>が完成）により、仏像の量産化。</li>
+                    </ul>
+                </div>
+                
+                <!-- 院政期の文化コンテンツ -->
+                <div id="insei" class="tab-content tab-group-content-heian">
+                    <h3 class="text-2xl font-bold text-yellow-800 mb-4 border-b pb-2">院政期の文化（12世紀）</h3>
+                    <ul class="list-disc list-inside space-y-3 pl-4 text-gray-700">
+                        <li><span class="font-bold">背景：</span> <span class="key-term">院政</span>の開始（白河上皇）。中央の力が衰え、地方勢力が台頭。</li>
+                        <li><span class="font-bold">宗教：</span> 浄土教が地方武士や庶民にも広がる。</li>
+                        <li><span class="font-bold">代表建築：</span> 奥州藤原氏による<span class="key-term">中尊寺金色堂</span>（浄土教建築）。</li>
+                        <li><span class="font-bold">絵画：</span> 世俗的な題材や説話を描いた<span class="key-term">絵巻物</span>が発達。<span class="key-term">『信貴山縁起絵巻』『伴大納言絵詞』</span>。</li>
+                        <li><span class="font-bold">歌謡：</span> 庶民の流行歌謡をまとめた<span class="key-term">『梁塵秘抄』</span>（後白河法皇編纂）。</li>
+                        <li><span class="font-bold">彫刻：</span> 地方の仏師や慶派の登場で、力強い表現が増える。</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第3部：中世の文化 -->
+        <section id="medieval" class="mb-12">
+            <h2 class="text-4xl font-extrabold text-blue-800 mb-6 border-b-4 border-blue-200 pb-2">Ⅲ. 中世の文化（鎌倉・室町）</h2>
+            
+            <!-- 鎌倉文化 -->
+            <div class="bg-white p-6 rounded-xl shadow-lg mb-8 border-t-4 border-red-500">
+                <h3 class="text-3xl font-bold text-red-700 mb-4">鎌倉文化（13世紀）: 武士と庶民の新しさ</h3>
+                
+                <h4 class="text-2xl font-semibold mb-3">美術・建築</h4>
+                <ul class="list-disc list-inside space-y-2 pl-4 text-gray-700">
+                    <li><span class="font-bold">彫刻：</span> <span class="key-term">写実主義</span>の発展。<span class="key-term">慶派</span>（<span class="key-term">運慶・快慶</span>）の活躍。東大寺南大門<span class="key-term">金剛力士像</span>。</li>
+                    <li><span class="font-bold">建築：</span> <span class="key-term">大仏様</span>（宋の影響、東大寺南大門）、<span class="key-term">禅宗様</span>（円覚寺舎利殿）が伝来。</li>
+                    <li><span class="font-bold">絵画：</span> 個人の特徴を捉える<span class="key-term">似絵</span>が発達（藤原隆信・信実）。<span class="key-term">頂相</span>（禅僧の肖像画）。</li>
+                </ul>
+
+                <h4 class="text-2xl font-semibold mt-6 mb-3">文学・史書・思想</h4>
+                <ul class="list-disc list-inside space-y-2 pl-4 text-gray-700">
+                    <li><span class="font-bold">文学：</span> <span class="key-term">『新古今和歌集』</span>（藤原定家ら/勅撰）。<span class="key-term">『方丈記』</span>（鴨長明/随筆）。</li>
+                    <li><span class="font-bold">軍記：</span> <span class="key-term">『平家物語』</span>（琵琶法師の<span class="font-bold text-red-500">平曲</span>として広まる）。『保元物語』『平治物語』。</li>
+                    <li><span class="font-bold">史書：</span> <span class="key-term">『愚管抄』</span>（慈円/道理を説く）。<span class="key-term">『吾妻鏡』</span>（幕府編纂）。</li>
+                    <li><span class="font-bold">思想：</span> 公家文化研究の<span class="key-term">有職故実</span>が盛ん。<span class="key-term">朱子学</span>伝来（大義名分論）。</li>
+                </ul>
+                
+                <h4 class="text-2xl font-semibold mt-6 mb-3">重要：鎌倉新仏教の対比 </h4>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">宗派 (別名)</th>
+                                <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">開祖</th>
+                                <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">教えのキーワード</th>
+                                <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">中心寺院</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr><td class="px-3 py-2 whitespace-nowrap"><span class="key-term text-blue-800 bg-blue-100">浄土宗</span></td><td><span class="key-term text-blue-800 bg-blue-100">法然</span></td><td>専修念仏（念仏のみ）</td><td>知恩院</td></tr>
+                            <tr><td class="px-3 py-2 whitespace-nowrap"><span class="key-term text-red-800 bg-red-100">浄土真宗 (一向宗)</span></td><td><span class="key-term text-red-800 bg-red-100">親鸞</span></td><td><span class="key-term text-red-800 bg-red-100">悪人正機</span>、歎異抄</td><td>本願寺</td></tr>
+                            <tr><td class="px-3 py-2 whitespace-nowrap"><span class="key-term text-green-800 bg-green-100">臨済宗</span></td><td><span class="key-term text-green-800 bg-green-100">栄西</span></td><td>公案問答、禅</td><td>建仁寺</td></tr>
+                            <tr><td class="px-3 py-2 whitespace-nowrap"><span class="key-term text-green-800 bg-green-100">曹洞宗</span></td><td><span class="key-term text-green-800 bg-green-100">道元</span></td><td>只管打坐（ひたすら座禅）</td><td>永平寺</td></tr>
+                            <tr><td class="px-3 py-2 whitespace-nowrap"><span class="key-term text-purple-800 bg-purple-100">日蓮宗 (法華宗)</span></td><td><span class="key-term text-purple-800 bg-purple-100">日蓮</span></td><td>題目（法華経）</td><td>久遠寺</td></tr>
+                            <tr><td class="px-3 py-2 whitespace-nowrap">時宗</td><td>一遍</td><td>踊念仏</td><td>清浄光寺</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 室町文化 -->
+            <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-purple-500">
+                <h3 class="text-3xl font-bold text-purple-700 mb-4">室町文化（14〜16世紀）: 北山・東山の対比</h3>
+                
+                <h4 class="text-2xl font-semibold mt-6 mb-3">重要：北山文化と東山文化の対比</h4>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <!-- 北山文化 -->
+                    <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                        <h5 class="text-xl font-bold text-blue-700 mb-2"><span class="key-term text-blue-700 bg-blue-200">北山文化</span>（<span class="key-term text-blue-700 bg-blue-200">足利義満</span>）</h5>
+                        <ul class="list-disc list-inside space-y-2 text-sm">
+                            <li><span class="font-bold">特徴：</span> 貴族と武士の文化、**禅宗**と<span class="font-bold text-red-500">華やかさ</span>の融合。</li>
+                            <li><span class="font-bold">建築：</span> <span class="key-term">鹿苑寺金閣</span>（寝殿造＋禅宗様） </li>
+                            <li><span class="font-bold">宗教：</span> 臨済宗を保護。<span class="key-term">五山・十刹の制</span>を確立。</li>
+                            <li><span class="font-bold">文学：</span> 五山の僧による<span class="key-term">五山文学</span>が盛ん。<span class="key-term">連歌</span>（二条良基）が流行。</li>
+                            <li><span class="font-bold">絵画：</span> <span class="key-term">水墨画</span>の基礎（如拙、周文）が禅僧により築かれる。</li>
+                            <li><span class="font-bold">芸能：</span> <span class="key-term">猿楽能</span>を<span class="key-term">観阿弥・世阿弥</span>父子が大成（世阿弥『風姿花伝』）。</li>
+                        </ul>
+                    </div>
+                    <!-- 東山文化 -->
+                    <div class="bg-purple-50 p-4 rounded-lg border border-purple-200">
+                        <h5 class="text-xl font-bold text-purple-700 mb-2"><span class="key-term text-purple-700 bg-purple-200">東山文化</span>（<span class="key-term text-purple-700 bg-purple-200">足利義政</span>）</h5>
+                        <ul class="list-disc list-inside space-y-2 text-sm">
+                            <li><span class="font-bold">特徴：</span> <span class="key-term">侘び・寂び</span>の精神。武家文化が中心となり、庶民的な要素も融合。</li>
+                            <li><span class="font-bold">建築：</span> <span class="key-term">慈照寺銀閣</span>。<span class="key-term">書院造</span>（銀閣東求堂同仁斎）。</li>
+                            <li><span class="font-bold">庭園：</span> <span class="key-term">枯山水</span>（砂・石で山水を表現。龍安寺、大徳寺大仙院）。</li>
+                            <li><span class="font-bold">生活文化：</span> <span class="key-term">佗茶</span>（村田珠光→武野紹鷗→千利休）、**立花**（生花）。</li>
+                            <li><span class="font-bold">絵画：</span> <span class="key-term">水墨画</span>を<span class="key-term">雪舟</span>（『四季山水図巻』）が完成。大和絵は土佐派・狩野派。</li>
+                            <li><span class="font-bold">芸能：</span> <span class="key-term">狂言</span>（能の幕間、庶民生活を題材）が流行。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h4 class="text-2xl font-semibold mt-6 mb-3">室町時代のその他の動き</h4>
+                <ul class="list-disc list-inside space-y-2 pl-4 text-gray-700">
+                    <li><span class="font-bold text-purple-600">浄土真宗：</span> <span class="key-term">蓮如</span>が<span class="key-term">御文</span>で平易に教えを説き、<span class="key-term">一向一揆</span>の母体となる。</li>
+                    <li><span class="font-bold text-purple-600">日蓮宗：</span> 日親が激しい布教を展開。<span class="key-term">法華一揆</span>（天文法華の乱）。</li>
+                    <li><span class="font-bold text-purple-600">庶民教育：</span> <span class="key-term">『節用集』</span>などの辞書が刊行され、識字率が向上。</li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- 新セクション：仏像の基礎知識 -->
+        <section id="butsuzo" class="mb-12">
+            <h2 class="text-4xl font-extrabold text-pink-700 mb-6 border-b-4 border-pink-300 pb-2">Ⅳ. 仏像の基礎知識</h2>
+            <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-pink-500">
+                <p class="text-lg mb-6">文化史の美術分野を理解する上で、仏像の**「種類」「服装」「表情」**の違いを区別することは非常に重要です。ここでは、仏像の基本的な分類と、象徴的な手の形（印相）をまとめます。</p>
+
+                <!-- 仏像の基本的な分類 -->
+                <h3 class="text-3xl font-bold text-pink-600 mb-4">1. 仏像の四つの主要な分類</h3>
+                <div class="overflow-x-auto mb-8">
+                    <table class="min-w-full divide-y divide-gray-200 border border-pink-300 rounded-lg">
+                        <thead class="bg-pink-50">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-sm font-bold text-pink-700 uppercase tracking-wider w-1/5">分類</th>
+                                <th class="px-4 py-3 text-left text-sm font-bold text-pink-700 uppercase tracking-wider w-1/5">役割・意味</th>
+                                <th class="px-4 py-3 text-left text-sm font-bold text-pink-700 uppercase tracking-wider w-2/5">特徴 (服装・装飾)</th>
+                                <th class="px-4 py-3 text-left text-sm font-bold text-pink-700 uppercase tracking-wider w-1/5">主な例</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-extrabold text-xl text-red-600 key-term">如来</td>
+                                <td class="px-4 py-3">悟りを開いた<span class="font-bold text-red-500">仏陀そのもの</span>。最高の境地。</td>
+                                <td class="px-4 py-3"><span class="font-bold text-red-500">装飾なし</span>（悟りを開く前は王族だったため）、簡素な衣。頭には<span class="key-term">螺髪</span>（らはつ）と<span class="key-term">肉髻</span>（にっけい）。</td>
+                                <td class="px-4 py-3">釈迦如来、阿弥陀如来、薬師如来、大日如来（例外的に装飾あり）</td>
+                            </tr>
+                            <tr class="bg-blue-50 hover:bg-blue-100">
+                                <td class="px-4 py-3 font-extrabold text-xl text-indigo-600 key-term">菩薩</td>
+                                <td class="px-4 py-3">悟りを開く修行中の身で、<span class="font-bold text-indigo-500">人々を救う</span>ことを使命とする。</td>
+                                <td class="px-4 py-3"><span class="key-term">アクセサリー</span>（宝冠、瓔珞、腕釧など）で<span class="font-bold text-indigo-500">豪華に装飾</span>されている（王子時代の姿）。</td>
+                                <td class="px-4 py-3">観音菩薩、地蔵菩薩、弥勒菩薩、文殊菩薩</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-extrabold text-xl text-yellow-800 key-term">明王</td>
+                                <td class="px-4 py-3">如来の教えに従わない衆生を<span class="font-bold text-yellow-700">力ずくで救済</span>する。</td>
+                                <td class="px-4 py-3"><span class="key-term">恐ろしい形相</span>（忿怒相）。炎の光背、多面多臂（ためんたひ）。</td>
+                                <td class="px-4 py-3">不動明王、降三世明王、大威徳明王</td>
+                            </tr>
+                            <tr class="bg-blue-50 hover:bg-blue-100">
+                                <td class="px-4 py-3 font-extrabold text-xl text-green-700 key-term">天部</td>
+                                <td class="px-4 py-3">仏法と仏教徒を<span class="font-bold text-green-700">守護</span>する役割を持つ神々。</td>
+                                <td class="px-4 py-3"><span class="key-term">甲冑</span>（よろいかぶと）を身に着けていることが多い。人間やインドの神様の姿。</td>
+                                <td class="px-4 py-3">四天王（持国天、増長天、広目天、多聞天）、金剛力士、弁財天、帝釈天</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- 印相（手のジェスチャー） -->
+                <h3 class="text-3xl font-bold text-pink-600 mb-4">2. 仏像の印相（手のポーズ）</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200 border border-pink-300 rounded-lg">
+                        <thead class="bg-pink-50">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-sm font-bold text-pink-700 uppercase tracking-wider w-1/5">印相名</th>
+                                <th class="px-4 py-3 text-left text-sm font-bold text-pink-700 uppercase tracking-wider w-3/5">意味・特徴</th>
+                                <th class="px-4 py-3 text-left text-sm font-bold text-pink-700 uppercase tracking-wider w-1/5">主な仏像</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-semibold"><span class="key-term">施無畏印</span>（せむい-いん）</td>
+                                <td class="px-4 py-3">右手を手のひらを前に向けて上にあげる。**「恐れるな、心配ない」**という意味。</td>
+                                <td class="px-4 py-3">釈迦如来、薬師如来</td>
+                            </tr>
+                            <tr class="bg-blue-50 hover:bg-blue-100">
+                                <td class="px-4 py-3 font-semibold"><span class="key-term">与願印</span>（よがん-いん）</td>
+                                <td class="px-4 py-3">左手を手のひらを前に向けて下におろす。**「願いを叶えましょう」**という意味。（施無畏印とセットが多い）</td>
+                                <td class="px-4 py-3">釈迦如来、薬師如来</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-semibold"><span class="key-term">定印</span>（じょう-いん）</td>
+                                <td class="px-4 py-3">両手を重ね、手のひらを上にするポーズ。<span class="font-bold text-red-500">瞑想</span>や<span class="font-bold text-red-500">禅定</span>（ぜんじょう）の状態を表す。</td>
+                                <td class="px-4 py-3">阿弥陀如来（特に座像）、薬師如来</td>
+                            </tr>
+                            <tr class="bg-blue-50 hover:bg-blue-100">
+                                <td class="px-4 py-3 font-semibold"><span class="key-term">触地印</span>（そくち-いん）</td>
+                                <td class="px-4 py-3">右手で地面（地）に触れるポーズ。<span class="font-bold text-red-500">悟りを開いた瞬間</span>を表す。</td>
+                                <td class="px-4 py-3">釈迦如来</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-3 font-semibold"><span class="key-term">来迎印</span>（らいごう-いん）</td>
+                                <td class="px-4 py-3">主に阿弥陀如来が用いる、衆生を極楽浄土へ迎えに来る（来迎）時のポーズ。</td>
+                                <td class="px-4 py-3">阿弥陀如来</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 第4部：確認問題セクション -->
+        <section id="quiz" class="mb-12">
+            <h2 class="text-4xl font-extrabold text-blue-800 mb-6 border-b-4 border-blue-200 pb-2">Ⅴ. 理解度 確認問題（穴埋め）</h2>
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+
+                <h3 class="text-2xl font-bold text-gray-700 mb-4 border-b pb-2">【問題編】</h3>
+
+                <!-- 1. 古代の文化 -->
+                <div class="mb-6 space-y-4">
+                    <h4 class="text-xl font-semibold text-blue-600 mb-2">I. 古代の文化</h4>
+                    <p class="quiz-question-text">
+                        1. 飛鳥文化における仏像の様式は、
+                        <span class="quiz-label">(A)</span> <input type="text" id="qA" class="quiz-input" placeholder="解答を入力" aria-label="問題Aの解答"> と呼ばれ、左右対称の幾何学的な衣文が特徴的である。
+                    </p>
+                    <p class="quiz-question-text">
+                        2. 奈良時代（天平文化）に、聖武天皇の時代に国を仏教で安定させようとする
+                        <span class="quiz-label">(B)</span> <input type="text" id="qB" class="quiz-input" placeholder="解答を入力" aria-label="問題Bの解答"> の思想が広まった。
+                    </p>
+                    <p class="quiz-question-text">
+                        3. 天平文化における仏像の技法として、漆と麻布を用いた
+                        <span class="quiz-label">(C)</span> <input type="text" id="qC" class="quiz-input" placeholder="解答を入力" aria-label="問題Cの解答"> や、粘土を用いた塑像が主流となった。
+                    </p>
+                    <p class="quiz-question-text">
+                        4. 天平文化の史書のうち、漢文で編年体に記され、後の六国史の最初となったのは『
+                        <span class="quiz-label">(D)</span> <input type="text" id="qD" class="quiz-input" placeholder="解答を入力" aria-label="問題Dの解答"> 』である。
+                    </p>
+                </div>
+
+                <!-- 2. 平安時代の文化 -->
+                <div class="mb-6 space-y-4">
+                    <h4 class="text-xl font-semibold text-blue-600 mb-2">II. 平安時代の文化</h4>
+                    <p class="quiz-question-text">
+                        5. 平安時代前期の弘仁・貞観文化では、最澄や空海がもたらした
+                        <span class="quiz-label">(E)</span> <input type="text" id="qE" class="quiz-input" placeholder="解答を入力" aria-label="問題Eの解答"> が中心となり、仏像は一本の木から彫る
+                        <span class="quiz-label">(F)</span> <input type="text" id="qF" class="quiz-input" placeholder="解答を入力" aria-label="問題Fの解答"> が主流となった。
+                    </p>
+                    <p class="quiz-question-text">
+                        6. 平安時代後期の国風文化の建築で、藤原頼通が建立した阿弥陀堂建築の代表例は
+                        <span class="quiz-label">(G)</span> <input type="text" id="qG" class="quiz-input" placeholder="解答を入力" aria-label="問題Gの解答"> である。
+                    </p>
+                    <p class="quiz-question-text">
+                        7. 国風文化で、仏像制作において
+                        <span class="quiz-label">(H)</span> <input type="text" id="qH" class="quiz-input" placeholder="解答を入力" aria-label="問題Hの解答"> が**寄木造**を完成させ、仏像の大量生産を可能にした。
+                    </p>
+                </div>
+
+                <!-- 3. 中世の文化 -->
+                <div class="mb-6 space-y-4">
+                    <h4 class="text-xl font-semibold text-blue-600 mb-2">III. 中世の文化</h4>
+                    <p class="quiz-question-text">
+                        8. 鎌倉文化において、運慶や快慶などの
+                        <span class="quiz-label">(I)</span> <input type="text" id="qI" class="quiz-input" placeholder="解答を入力" aria-label="問題Iの解答"> が、東大寺南大門金剛力士像など、
+                        <span class="quiz-label">(J)</span> <input type="text" id="qJ" class="quiz-input" placeholder="解答を入力" aria-label="問題Jの解答"> 的な表現を追求した。
+                    </p>
+                    <p class="quiz-question-text">
+                        9. 鎌倉新仏教のうち、親鸞が説いた、「善人よりも悪人こそが救われる」という教えを
+                        <span class="quiz-label">(K)</span> <input type="text" id="qK" class="quiz-input" placeholder="解答を入力" aria-label="問題Kの解答"> という。
+                    </p>
+                    <p class="quiz-question-text">
+                        10. 室町時代の文化のうち、3代将軍足利義満が、貴族と武士の文化を融合させ、豪華絢爛な様式を築いたものを
+                        <span class="quiz-label">(L)</span> <input type="text" id="qL" class="quiz-input" placeholder="解答を入力" aria-label="問題Lの解答"> と呼ぶ。
+                    </p>
+                    <p class="quiz-question-text">
+                        11. 8代将軍足利義政の時代に栄えた
+                        <span class="quiz-label">(M)</span> <input type="text" id="qM" class="quiz-input" placeholder="解答を入力" aria-label="問題Mの解答"> では、書斎を備えた住宅様式である
+                        <span class="quiz-label">(N)</span> <input type="text" id="qN" class="quiz-input" placeholder="解答を入力" aria-label="問題Nの解答"> が発達し、侘び・寂びの精神が重んじられた。
+                    </p>
+                    <p class="quiz-question-text">
+                        12. 
+                        <span class="quiz-label">(M)</span> では、禅僧の
+                        <span class="quiz-label">(O)</span> <input type="text" id="qO" class="quiz-input" placeholder="解答を入力" aria-label="問題Oの解答"> が水墨画を完成させた。
+                    </p>
+                </div>
+
+                <!-- 採点・リセットボタンセクション -->
+                <div class="flex justify-between items-center mt-6 space-x-4">
+                    <button id="answerToggle" class="answer-btn bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg transition duration-150 shadow-md flex-shrink" onclick="toggleAnswer()">
+                        解答・解説を表示する ▼
+                    </button>
+                    
+                    <button class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-xl transition duration-150 shadow-xl flex-grow mx-4 text-xl" onclick="scoreQuiz()">
+                        理解度をチェック (採点)
+                    </button>
+
+                    <button class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg transition duration-150 shadow-md flex-shrink" onclick="clearQuiz()">
+                        リセット（全消去）
+                    </button>
+                </div>
+
+                <!-- NEW: 結果表示エリア -->
+                <div id="quizResult" class="mt-8 p-6 bg-yellow-50 rounded-xl border-4 border-yellow-300 shadow-inner hidden">
+                    <!-- Result content will be injected here by displayResult() -->
+                </div>
+
+
+                <!-- 解答と解説セクション -->
+                <div id="answerSection" class="answer-content mt-6 p-4 bg-gray-100 rounded-lg border border-gray-300">
+                    <h3 class="text-2xl font-bold text-gray-700 mb-4 border-b pb-2">【解答と解説】</h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-300 border border-gray-300">
+                            <thead class="bg-gray-200">
+                                <tr>
+                                    <th class="px-3 py-2 text-left text-sm font-medium text-gray-700 uppercase">No.</th>
+                                    <th class="px-3 py-2 text-left text-sm font-medium text-gray-700 uppercase">解答</th>
+                                    <th class="px-3 py-2 text-left text-sm font-medium text-gray-700 uppercase">解説</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr class="bg-gray-50">
+                                    <td class="px-3 py-2 font-bold">A</td>
+                                    <td class="bg-yellow-100 text-yellow-800 font-extrabold px-3 py-2">止利様式</td>
+                                    <td class="px-3 py-2"><span class="font-bold text-red-500">飛鳥文化</span>の仏像の特徴。特に、<span class="font-bold text-red-500">左右対称</span>の幾何学的衣文、アルカイックスマイル（古様な微笑）が特徴。</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2 font-bold">B</td>
+                                    <td class="bg-yellow-100 text-yellow-800 font-extrabold px-3 py-2">鎮護国家</td>
+                                    <td class="px-3 py-2"><span class="font-bold text-red-500">聖武天皇</span>の時代に広まった、仏教の力で<span class="font-bold text-red-500">国家の安泰</span>を図ろうとする思想。東大寺建立の根拠。</td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="px-3 py-2 font-bold">C</td>
+                                    <td class="bg-yellow-100 text-yellow-800 font-extrabold px-3 py-2">乾漆像</td>
+                                    <td class="px-3 py-2"><span class="font-bold text-red-500">天平文化</span>で主流の技法。漆と麻布を使い、<span class="font-bold text-red-500">写実的</span>で重量感のある仏像を作った。（東大寺不空羂索観音像など）</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2 font-bold">D</td>
+                                    <td class="bg-yellow-100 text-yellow-800 font-extrabold px-3 py-2">日本書紀</td>
+                                    <td class="px-3 py-2"><span class="font-bold text-red-500">漢文編年体</span>で記された正史。720年完成。物語的要素が強い**『古事記』**と対比して覚える。</td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="px-3 py-2 font-bold">E</td>
+                                    <td class="bg-yellow-100 text-yellow-800 font-extrabold px-3 py-2">密教</td>
+                                    <td class="px-3 py-2"><span class="font-bold text-red-500">弘仁・貞観文化</span>の中心。山岳修行や加持祈禱を行う秘密の教え。<span class="font-bold text-red-500">最澄</span>（天台宗）と<span class="font-bold text-red-500">空海</span>（真言宗）が伝えた。</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2 font-bold">F</td>
+                                    <td class="bg-yellow-100 text-yellow-800 font-extrabold px-3 py-2">一木造</td>
+                                    <td class="px-3 py-2"><span class="font-bold text-red-500">弘仁・貞観文化</span>の仏像技法。一本の木から彫り出す。後の**寄木造**（国風文化）と対比される。</td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="px-3 py-2 font-bold">G</td>
+                                    <td class="bg-yellow-100 text-yellow-800 font-extrabold px-3 py-2">平等院鳳凰堂</td>
+                                    <td class="px-3 py-2"><span class="font-bold text-red-500">国風文化</span>の阿弥陀堂建築の代表例。<span class="font-bold text-red-500">藤原頼通</span>が建立した。</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2 font-bold">H</td>
+                                    <td class="bg-yellow-100 text-yellow-800 font-extrabold px-3 py-2">定朝</td>
+                                    <td class="px-3 py-2"><span class="font-bold text-red-500">国風文化</span>で、<span class="font-bold text-red-500">寄木造</span>を完成させた仏師。仏像の量産化を可能にし、優美な和様の仏像を生み出した。</td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="px-3 py-2 font-bold">I</td>
+                                    <td class="bg-yellow-100 text-yellow-800 font-extrabold px-3 py-2">慶派</td>
+                                    <td class="px-3 py-2"><span class="font-bold text-red-500">鎌倉文化</span>の仏師集団。<span class="font-bold text-red-500">運慶</span>、<span class="font-bold text-red-500">快慶</span>が有名。</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2 font-bold">J</td>
+                                    <td class="bg-yellow-100 text-yellow-800 font-extrabold px-3 py-2">写実的</td>
+                                    <td class="px-3 py-2"><span class="font-bold text-red-500">鎌倉文化</span>の特徴。仏像や絵画に、<span class="font-bold text-red-500">武士の力強さ</span>や個人の特徴をありのままに表現した。</td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="px-3 py-2 font-bold">K</td>
+                                    <td class="bg-yellow-100 text-yellow-800 font-extrabold px-3 py-2">悪人正機</td>
+                                    <td class="px-3 py-2"><span class="font-bold text-red-500">親鸞</span>（浄土真宗）の教え。煩悩を持つ**凡人（悪人）**こそが、阿弥陀仏の救いの対象であるという思想。</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2 font-bold">L</td>
+                                    <td class="bg-yellow-100 text-yellow-800 font-extrabold px-3 py-2">北山文化</td>
+                                    <td class="px-3 py-2"><span class="font-bold text-red-500">3代将軍足利義満</span>が中心。貴族と武士の文化が融合した<span class="font-bold text-red-500">豪華絢爛</span>な様式。<span class="font-bold text-red-500">金閣</span>（鹿苑寺）が代表。</td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="px-3 py-2 font-bold">M</td>
+                                    <td class="bg-yellow-100 text-yellow-800 font-extrabold px-3 py-2">東山文化</td>
+                                    <td class="px-3 py-2"><span class="font-bold text-red-500">8代将軍足利義政</span>が中心。<span class="font-bold text-red-500">侘び・寂び</span>を重んじた、簡素で繊細な文化。<span class="font-bold text-red-500">銀閣</span>（慈照寺）が代表。</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-2 font-bold">N</td>
+                                    <td class="bg-yellow-100 text-yellow-800 font-extrabold px-3 py-2">書院造</td>
+                                    <td class="px-3 py-2"><span class="font-bold text-red-500">東山文化</span>で発達した住宅様式。<span class="font-bold text-red-500">床の間</span>、<span class="font-bold text-red-500">違い棚</span>などが特徴で、後の和風建築の基本となる。</td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="px-3 py-2 font-bold">O</td>
+                                    <td class="bg-yellow-100 text-yellow-800 font-extrabold px-3 py-2">雪舟</td>
+                                    <td class="px-3 py-2"><span class="font-bold text-red-500">東山文化</span>の代表的画僧。<span class="font-bold text-red-500">水墨画</span>の技法を完成させた。</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-gray-200 text-center p-4 mt-8 text-sm text-gray-600">
+        &copy; 2025 日本史文化史学習サイト (共通テストレベル)
+    </footer>
+
+    <!-- JavaScript for Tab and Answer functionality -->
+    <script>
+        // 正答データ (全15問)
+        const correctAnswers = {
+            'qA': '止利様式',
+            'qB': '鎮護国家',
+            'qC': '乾漆像',
+            'qD': '日本書紀',
+            'qE': '密教',
+            'qF': '一木造',
+            'qG': '平等院鳳凰堂',
+            'qH': '定朝',
+            'qI': '慶派',
+            'qJ': '写実的',
+            'qK': '悪人正機',
+            'qL': '北山文化',
+            'qM': '東山文化',
+            'qN': '書院造',
+            'qO': '雪舟'
+        };
+        const totalQuestions = Object.keys(correctAnswers).length;
+        const COLOR_CLASSES = ['border-green-500', 'bg-green-100', 'border-red-500', 'bg-red-100', 'border-red-400', 'bg-red-50'];
+        const DEFAULT_CLASSES = ['border-red-400', 'bg-red-50']; // Custom CSSで定義されているデフォルトのスタイル
+
+        // タブ切り替え機能
+        // tabName: 切り替えるコンテンツのID (例: 'asuka', 'konin-jogan')
+        // element: クリックされたタブボタンの要素
+        // group: どのタブグループかを示す識別子 ('ancient' または 'heian')
+        function openTab(tabName, element, group) {
+            const contentClass = `.tab-group-content-${group}`;
+            const buttonClass = `.tab-group-${group} .tab-btn`;
+            
+            // 該当グループのタブコンテンツを非表示にする
+            document.querySelectorAll(contentClass).forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // 該当グループのタブボタンのアクティブ状態を解除
+            document.querySelectorAll(buttonClass).forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // 選択されたタブコンテンツを表示し、ボタンをアクティブにする
+            document.getElementById(tabName).classList.add('active');
+            element.classList.add('active');
+        }
+
+        // 解答トグル機能
+        function toggleAnswer() {
+            const answerSection = document.getElementById('answerSection');
+            const answerToggle = document.getElementById('answerToggle');
+            
+            if (answerSection.style.display === 'none' || answerSection.style.display === '') {
+                answerSection.style.display = 'block';
+                answerToggle.textContent = '解答・解説を非表示にする ▲';
+                answerToggle.classList.remove('bg-blue-500', 'hover:bg-blue-600');
+                answerToggle.classList.add('bg-indigo-700', 'hover:bg-indigo-800');
+            } else {
+                answerSection.style.display = 'none';
+                answerToggle.textContent = '解答・解説を表示する ▼';
+                answerToggle.classList.remove('bg-indigo-700', 'hover:bg-indigo-800');
+                answerToggle.classList.add('bg-blue-500', 'hover:bg-blue-600');
+            }
+        }
+
+        // 採点機能
+        function scoreQuiz() {
+            let correctCount = 0;
+            const feedback = [];
+            const ids = Object.keys(correctAnswers);
+
+            ids.forEach(id => {
+                const input = document.getElementById(id);
+                const userAnswer = input.value.trim();
+                const correctAnswer = correctAnswers[id];
+                
+                // 既存のすべてのカラークラスを削除
+                input.classList.remove(...COLOR_CLASSES);
+
+                // シンプルな文字列比較で採点
+                if (userAnswer === correctAnswer) {
+                    correctCount++;
+                    feedback.push({ id: id, correct: true });
+                    input.classList.add('border-green-500', 'bg-green-100'); // 正解時のスタイル
+                } else {
+                    // 何かしら入力されている場合に不正解のフィードバックを与える
+                    if (userAnswer.length > 0) {
+                        input.classList.add('border-red-500', 'bg-red-100'); // 不正解時のスタイル
+                    } else {
+                        // 未記入の場合はデフォルトスタイルに戻す
+                        input.classList.add(...DEFAULT_CLASSES);
+                    }
+                    feedback.push({ id: id, correct: false, userAnswer: userAnswer, correctAnswer: correctAnswer });
+                }
+            });
+
+            displayResult(correctCount, totalQuestions, feedback);
+            
+            // スコア表示エリアにスクロール
+            document.getElementById('quizResult').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // 結果表示機能
+        function displayResult(score, total, feedback) {
+            const resultElement = document.getElementById('quizResult');
+            const percentage = (score / total) * 100;
+            
+            let rank = '';
+            let message = '';
+            let bgColor = '';
+            let borderColor = '';
+
+            if (percentage === 100) {
+                rank = 'S';
+                message = '完璧です！このまま自信を持って本番に臨んでください！';
+                bgColor = 'bg-yellow-100';
+                borderColor = 'border-yellow-500';
+            } else if (percentage >= 80) {
+                rank = 'A';
+                message = '素晴らしい！あと一歩で満点です。間違えた部分を中心に復習しましょう。';
+                bgColor = 'bg-green-100';
+                borderColor = 'border-green-500';
+            } else if (percentage >= 60) {
+                rank = 'B';
+                message = 'まずまずの理解度です。特に鎌倉・室町の新仏教や文化の対比を強化しましょう。';
+                bgColor = 'bg-blue-100';
+                borderColor = 'border-blue-500';
+            } else {
+                rank = 'C';
+                message = '基礎知識の抜けが目立ちます。飛鳥、白鳳、天平の各文化のコアな用語から確認し直しましょう。';
+                bgColor = 'bg-red-100';
+                borderColor = 'border-red-500';
+            }
+
+            let resultHTML = `
+                <div class="flex items-center space-x-4 mb-4">
+                    <div class="text-4xl font-extrabold p-4 rounded-lg text-white shadow-lg ${borderColor.replace('border', 'bg')}">
+                        ${rank}
+                    </div>
+                    <div>
+                        <h4 class="text-2xl font-bold text-gray-800">理解度判定: ${rank}ランク</h4>
+                        <p class="text-lg text-gray-600">${message}</p>
+                    </div>
+                </div>
+                <p class="text-3xl font-bold text-gray-900 border-t pt-4 mt-4">
+                    正答率: ${score} / ${total} 問 (${percentage.toFixed(1)}%)
+                </p>
+                <div class="mt-4">
+                    <button class="answer-btn bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-1 px-3 rounded-lg transition duration-150 text-sm" onclick="showDetailedFeedback()">
+                        間違えた問題の確認
+                    </button>
+                </div>
+                <div id="detailedFeedback" class="mt-4 p-3 border border-gray-300 rounded-lg hidden">
+                    <h5 class="font-bold text-lg mb-2 text-red-600">要復習リスト:</h5>
+                    <ul class="list-disc list-inside space-y-1 text-sm text-gray-700">
+                        ${feedback.filter(f => !f.correct).map(f => {
+                            // 問題番号 (A, B, C...)を取得
+                            const questionLabel = document.querySelector(`input#${f.id}`).closest('.quiz-question-text').querySelector('.quiz-label').textContent.replace(/[()]/g, '');
+                            return `<li class="break-words">[${questionLabel}] 正: <strong class="text-indigo-600">${correctAnswers[f.id]}</strong> (あなたの解答: ${f.userAnswer || '未記入'})</li>`;
+                        }).join('') || '<li class="text-green-600">全問正解です！特に復習の必要はありません。</li>'}
+                    </ul>
+                </div>
+            `;
+
+            // 結果エリアの背景色と枠線を更新し、表示する
+            resultElement.className = `mt-8 p-6 rounded-xl border-4 shadow-inner block ${bgColor} ${borderColor}`;
+            resultElement.innerHTML = resultHTML;
+        }
+
+        // 詳細フィードバック表示トグル
+        function showDetailedFeedback() {
+            const feedbackDiv = document.getElementById('detailedFeedback');
+            feedbackDiv.classList.toggle('hidden');
+        }
+
+        // クイズリセット機能
+        function clearQuiz() {
+            document.querySelectorAll('.quiz-input').forEach(input => {
+                input.value = '';
+                // 採点によるカラークラスをすべて削除
+                input.classList.remove(...COLOR_CLASSES);
+                // デフォルトのスタイルを再適用
+                input.classList.add(...DEFAULT_CLASSES); 
+            });
+            document.getElementById('quizResult').classList.add('hidden');
+            
+            // 詳細フィードバックを閉じる
+            const detailedFeedback = document.getElementById('detailedFeedback');
+            if (detailedFeedback) detailedFeedback.classList.add('hidden');
+        }
+
+        // 初期表示として各グループの最初のタブをアクティブにし、解答を非表示にする
+        window.onload = function() {
+            // 古代文化の初期化 (飛鳥文化)
+            document.querySelector('.tab-group-ancient .tab-btn:first-child').classList.add('active');
+            document.getElementById('asuka').classList.add('active');
+
+            // 平安文化の初期化 (弘仁・貞観文化)
+            document.querySelector('.tab-group-heian .tab-btn:first-child').classList.add('active');
+            document.getElementById('konin-jogan').classList.add('active');
+
+            // 解答を初期状態で非表示にする
+            document.getElementById('answerSection').style.display = 'none';
+        };
+    </script>
+
+</body>
+</html>
